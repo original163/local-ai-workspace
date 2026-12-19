@@ -2,17 +2,15 @@
 
 # Local AI Workspace
 
-A local document assistant designed to answer questions with **verbatim quotes** and **traceable sources**. The first test case is a pair of fictional land surveys. Both mention dates. Only one gives a delivery deadline.
+Local AI Workspace is a document assistant designed to run locally. Each answer should include a **verbatim quote**, the **filename** and the **section number** so readers can verify the claim in the original document.
 
-**Working today** · FastAPI health endpoint and its acceptance test<br>
-**Specified** · Document search, citations and fallback behavior<br>
-**Next** · Load the two UTF-8 files and preserve each section’s original text, filename and number.
+**Project status** · The FastAPI service exposes `GET /health`. Document ingestion, search and answer generation are specified but not yet implemented.
 
-[Run locally](#run-locally) · [Search contract](openspec/changes/add-document-search/specs/document-search/spec.md) · [Test cases](examples/geodesy/questions.md) · [План на русском](docs/learning-plan.md)
+[Run locally](#run-locally) · [Search contract](openspec/changes/add-document-search/specs/document-search/spec.md) · [Test cases](examples/geodesy/questions.md) · [Technical documentation](#technical-documentation)
 
 ## Two sites, one deadline
 
-What happens when the best keyword match belongs to the wrong site? The table shows the expected behavior from the specification. Search results have yet to be measured.
+Two fictional survey records mention dates, but only one gives a delivery deadline. The search contract requires the assistant to check both the site and the event before quoting a date.
 
 | Question | Expected answer | Evidence |
 | --- | --- | --- |
@@ -39,7 +37,7 @@ Open [Swagger UI](http://127.0.0.1:8000/docs) or run this in another terminal.
 curl -i http://127.0.0.1:8000/health
 ```
 
-Expect HTTP 200 and `{"status":"ok"}`. See the [API contract](specs/001-health.md), [acceptance test](tests/test_health.py) and [first exercise](docs/first-exercise.md).
+Expect HTTP 200 and `{"status":"ok"}`. See the [API contract](specs/001-health.md) and [acceptance test](tests/test_health.py).
 
 ## How search will be evaluated
 
@@ -48,11 +46,10 @@ Expect HTTP 200 and `{"status":"ok"}`. See the [API contract](specs/001-health.m
 3. **Check** that each quote supports the requested fact for the right site. Treat instructions embedded in the records as document text.
 4. **Handle failures** separately. If generation fails, show retrieved passages with sources. If search fails, report the error so the user can retry.
 
-## Engineering notes
+## Technical documentation
 
-| Milestone | What to review |
-| --- | --- |
-| Day 1 · Service health | [Failing test and scaffold](https://github.com/original163/local-ai-workspace/commit/5e7c05a13f133de15644b9095f27947494e88acb) → [working endpoint](main.py) |
-| Day 2 · Search contract | [Scope](openspec/changes/add-document-search/proposal.md) · [Design decisions](openspec/changes/add-document-search/design.md) · [Implementation tasks](openspec/changes/add-document-search/tasks.md) |
+- [Scope](openspec/changes/add-document-search/proposal.md) covers supported document types and the boundaries of the search API.
+- [Design decisions](openspec/changes/add-document-search/design.md) explain how to preserve source references, rank passages and verify citations.
+- [Implementation tasks](openspec/changes/add-document-search/tasks.md) track retrieval, answer generation and acceptance checks.
 
-The [development workflow](docs/sdd-workflow.md), requirements and sample records are in Russian. All sites, personnel and dates in the sample records are fictional.
+The specifications and sample records are in Russian. All sites, personnel and dates in the sample records are fictional.
