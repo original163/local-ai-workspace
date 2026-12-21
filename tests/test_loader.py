@@ -57,9 +57,7 @@ def test_load_geodesy_documents_preserves_all_eight_sources():
     fragments = load_geodesy_documents()
 
     assert [(f.file_name, f.number) for f in fragments] == [
-        (name, number)
-        for name in ("Лесной.txt", "Южный.txt")
-        for number in range(1, 5)
+        (name, number) for name in ("Лесной.txt", "Южный.txt") for number in range(1, 5)
     ]
     documents = Path(__file__).resolve().parents[1] / "examples/geodesy/documents"
     for name in ("Лесной.txt", "Южный.txt"):
