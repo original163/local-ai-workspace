@@ -10,28 +10,60 @@ permissions:
   contents: read
 
 jobs:
-  verify:
-    name: Tests and OpenSpec
+  lint:
+    name: Lint
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - &setup-uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.14.0"
-      - name: Install locked dependencies
+      - &sync
+        name: Install locked dependencies
         run: uv sync --locked --group dev
-      - name: Run tests
-        run: .venv/bin/python -m pytest -q
+      - run: .venv/bin/ruff check .
+      - run: .venv/bin/ruff format --check .
+
+  tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *checkout
+      - *setup-uv
+      - *sync
+      - name: Run tests with coverage
+        run: .venv/bin/python -m pytest -q --cov --cov-report=term-missing --cov-report=markdown:coverage.md
+      - name: Show coverage in the run summary
+        if: always() && hashFiles('coverage.md') != ''
+        run: cat coverage.md >> "$GITHUB_STEP_SUMMARY"
+
+  specs:
+    name: OpenSpec
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - *checkout
       - name: Validate OpenSpec
         run: npx --yes @fission-ai/openspec@2.4.1 validate --all --strict
+
+  package:
+    name: Package
+    needs: [lint, tests, specs]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - *checkout
       - name: Upload source bundle
-        if: github.event_name == 'push'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: local-ai-workspace-${{ github.sha }}
+          if-no-files-found: error
           retention-days: 14
           path: |
             *.py

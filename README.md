@@ -2,6 +2,8 @@
 
 # Local AI Workspace
 
+[![CI](https://github.com/original163/local-ai-workspace/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/original163/local-ai-workspace/actions/workflows/ci.yml)
+
 Local AI Workspace is a document assistant designed to run locally. Each answer should include a **verbatim quote**, the **filename** and the **section number** so readers can verify the claim in the original document.
 
 **Project status** · The FastAPI service exposes `GET /health`. Document ingestion, search and answer generation are specified but not yet implemented.
