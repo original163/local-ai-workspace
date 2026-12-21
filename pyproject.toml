@@ -1,7 +1,7 @@
 [project]
 name = "local-ai-workspace"
 version = "0.1.0"
-description = "Local document assistant with source citations"
+description = "Локальный помощник по документам с цитатами из источников"
 requires-python = ">=3.13,<3.14"
 dependencies = [
     "fastapi",

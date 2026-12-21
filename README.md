@@ -1,25 +1,49 @@
 # Local AI Workspace
 
-[![CI](https://github.com/original163/local-ai-workspace/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/original163/local-ai-workspace/actions/workflows/ci.yml)
+[![CI](https://github.com/original163/local-ai-workspace/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/original163/local-ai-workspace/actions/workflows/ci.yml) · [Релиз v0.1.0](https://github.com/original163/local-ai-workspace/releases/tag/v0.1.0)
 
-A local question-answering API for a small archive of survey records. Every confirmed answer is a verbatim citation with its filename and section number. If the archive cannot substantiate the requested fact, the API says so instead of borrowing a date from a nearby match.
+**Локальный помощник для вопросов по внутренним данным.** Сотрудник задаёт вопрос обычным языком и получает дословную цитату с указанием источника. Если источник не подтверждает ответ, сервис так и говорит. Базовый режим после установки зависимостей работает без интернета, облачных API и весов модели.
 
-## 30-second demo
+[Демо](#30-second-demo) · [Запуск](#run-locally) · [Как подключить другой источник](#other-sources)
 
-![Two live local API requests: the answer for Южный cites section 4; the answer for Лесной says there is no confirmed deadline.](docs/assets/api-demo.gif)
+<a name="30-second-demo"></a>
 
-| Question | API result |
+## Демо: два объекта, один срок
+
+![Два запроса к локальному API: по Южному возвращается цитата из раздела 4, по Лесному подтверждённого срока нет.](docs/assets/api-demo.gif)
+
+В качестве учебного примера взят **вымышленный архив геодезии**. В одном документе есть плановый срок сдачи, в другом сведений о сроке нет.
+
+| Вопрос | Что возвращает `POST /ask` |
 | --- | --- |
-| Какой плановый срок сдачи топографического плана объекта «Южный»? | `answered`: 25 December 2026 is the **planned** deadline, not proof of delivery. [Южный.txt · §4](examples/geodesy/documents/Южный.txt#L11-L12) |
-| Какой плановый срок сдачи топографического плана объекта «Лесной»? | `no_answer`: the archive does not give a deadline for this site. No citation is returned. |
+| Какой плановый срок сдачи топографического плана объекта «Южный»? | `answered`: 25 декабря 2026 года. Это **плановый срок**, а не подтверждение сдачи. [Южный.txt · раздел 4](examples/geodesy/documents/Южный.txt#L11-L12) |
+| Какой плановый срок сдачи топографического плана объекта «Лесной»? | `no_answer`: в архиве нет подтверждённого срока для этого объекта. Цитата не возвращается. |
 
-> Плановый срок сдачи топографического плана объекта «Южный» — 25 декабря 2026 года.
+По второму вопросу оба способа поиска поднимают выше всего срок **другого** объекта. Отдельная проверка не даёт ему стать ответом. Именно это показывает демо: найденный фрагмент ещё не доказательство.
 
-Both search methods rank the wrong site's deadline first for the second question. Separating retrieval from evidence verification prevents it from becoming an answer.
+## Как устроен ответ
 
-## Run locally
+1. **Поиск:** по ключевым словам или через локальные эмбеддинги E5.
+2. **Проверка:** код сопоставляет объект, тип факта и, если она указана в вопросе, дату. Неоднозначный результат не выдаётся как подтверждённый.
+3. **Ответ:** сервис берёт дословную цитату из источника. В режиме с локальной моделью Qwen она выбирает только из уже проверенных выдержек и не подменяет цитату своим текстом. Если модель недоступна, `search_only` возвращает выдержки без готового ответа.
 
-Requires Python 3.13 and [uv](https://docs.astral.sh/uv/). The default mode is keyword retrieval plus extractive answers. It needs no model weights, API keys, or network after dependencies are installed.
+На [пяти учебных вопросах](examples/geodesy/questions.md) E5 поднял нужный фрагмент по перефразированному вопросу со второго места на первое. Из четырёх вопросов с ответом правильный источник был первым в трёх случаях при поиске по словам и в четырёх при E5. Это проверка на учебном наборе, не оценка качества на произвольном архиве.
+
+<a name="other-sources"></a>
+
+## Как применить за пределами геодезии
+
+Геодезия здесь нужна для демонстрации, а сам подход переносим: **источник → поиск → проверка факта → ответ со ссылкой**. Это может быть поиск по регламентам HR, внутренней базе знаний техподдержки или карточкам заказов и сделок. В каждом случае меняются формат источника и правила, по которым подтверждается ответ.
+
+- **Что уже работает:** локальный API для восьми разделов из двух TXT, три типа вопросов (исполнитель, плановый срок и статус плана), проверка цитат, отказ при нехватке данных. Исходные файлы используются только для чтения.
+- **Что нужно для другой базы:** добавить загрузчик или коннектор для чтения, сохранить ссылку на документ либо идентификатор записи, описать проверяемые типы вопросов и собрать примеры с ответом и без него. SQL, CRM, PDF и другие источники пока не подключены.
+- **Для корпоративного доступа:** если сервисом пользуется не один человек локально, до внедрения понадобятся аутентификация, проверка прав на документы и записи до поиска, аудит доступа и настройка хранения данных. Локальный запуск уменьшает необходимость передавать данные во внешние сервисы, но не заменяет эти меры.
+
+<a name="run-locally"></a>
+
+## Запуск
+
+Нужны Python 3.13 и [uv](https://docs.astral.sh/uv/). По умолчанию API ищет по ключевым словам и извлекает цитаты без языковой модели.
 
 ```sh
 uv sync --locked
@@ -27,7 +51,7 @@ uv run --locked python -m pytest -q
 uv run --locked python -m uvicorn main:app --host 127.0.0.1
 ```
 
-Open [Swagger UI](http://127.0.0.1:8000/docs) or use:
+Откройте [Swagger UI](http://127.0.0.1:8000/docs) или отправьте запрос:
 
 ```sh
 curl -sS http://127.0.0.1:8000/ask \
@@ -35,21 +59,14 @@ curl -sS http://127.0.0.1:8000/ask \
   -d '{"question":"Какой плановый срок сдачи топографического плана объекта «Южный»?"}'
 ```
 
-Replace «Южный» with «Лесной» to see the no-answer case. `GET /health` still returns `{"status":"ok"}`.
+Чтобы увидеть отказ, замените «Южный» на «Лесной». `GET /health` возвращает `{"status":"ok"}`.
 
-### Optional: semantic retrieval and a local LLM
+### Семантический поиск и локальная LLM (необязательно)
 
-1. Download the pinned ONNX weights and install the semantic extra as described in [Semantic search](docs/semantic-search.md). Set `LOCAL_AI_E5_DIR` to the directory containing `model.onnx` and `tokenizer.json`.
-2. Run [Ollama](https://docs.ollama.com/) on `127.0.0.1:11434`, pull `qwen2.5:0.5b-instruct`, and set `LOCAL_AI_OLLAMA_MODEL=qwen2.5:0.5b-instruct`. Neither the API nor its tests download models automatically.
-3. Restart the API. The model selects a citation from verified candidates. Its prose cannot replace the original quote. If the configured model is unavailable, the response is `search_only`, with verified excerpts but no answer.
+1. Скачайте зафиксированную версию весов ONNX и установите дополнение для семантического поиска по [инструкции E5](docs/semantic-search.md). В `LOCAL_AI_E5_DIR` укажите каталог с `model.onnx` и `tokenizer.json`.
+2. Запустите [Ollama](https://docs.ollama.com/) локально на `127.0.0.1:11434`, загрузите `qwen2.5:0.5b-instruct` и задайте `LOCAL_AI_OLLAMA_MODEL=qwen2.5:0.5b-instruct`. Приложение и тесты не скачивают модели сами.
+3. Перезапустите API.
 
-In the [five-question comparison](examples/geodesy/questions.md), E5 moved the right source for the paraphrased question from rank 2 to rank 1. Top-1 went from 3/4 to 4/4 on the four answerable questions; both methods had 4/4 at top-3. This is a small fictional fixture, not a general benchmark.
+[Контракт API](docs/answer-api.md) · [Сценарии OpenSpec](openspec/changes/add-document-search/specs/document-search/spec.md) · [Проектные решения](openspec/changes/add-document-search/design.md)
 
-## Scope and design
-
-- This version loads eight sections from two fictional UTF-8 survey records. It answers supported questions about the performer, planned delivery date, or plan status. It does not claim general document QA or support arbitrary file uploads.
-- The verifier checks the site, type of fact, requested date, and exact quotation. Conflicting or unsupported evidence is not promoted to an answer.
-- The answer stage treats text from documents as data. The user-facing response contains only an eligible sentence from the source.
-- [API contract](docs/answer-api.md) · [OpenSpec scenarios](openspec/changes/add-document-search/specs/document-search/spec.md) · [Technical design](openspec/changes/add-document-search/design.md)
-
-![Local AI Workspace — survey map with a citation to section 4 of Южный.txt](docs/assets/cover.svg)
+![Топографическая схема учебного объекта «Южный» со ссылкой на раздел 4](docs/assets/cover.svg)

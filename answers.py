@@ -1,4 +1,4 @@
-"""Conservative source-grounded answers for the sample survey archive."""
+"""Ответы с проверкой источника для учебного архива геодезии."""
 
 import re
 from collections.abc import Callable, Sequence
@@ -33,11 +33,11 @@ class Answer:
 
 
 class ModelUnavailable(RuntimeError):
-    """The configured model cannot provide a usable response."""
+    """Настроенная модель не вернула пригодный ответ."""
 
 
 class SearchFailed(RuntimeError):
-    """The archive or retrieval backend is unavailable."""
+    """Архив или поисковый модуль недоступен."""
 
 
 Retriever = Callable[[str], Sequence[Fragment]]
@@ -140,7 +140,7 @@ def _eligible(
             for other in known_sites
         )
     }
-    # Conflicting or duplicate records with different wording need manual review.
+    # Противоречащие друг другу записи требуют ручной проверки.
     if len({item.quote for item in verified}) != 1:
         return ()
     return tuple(sorted(verified, key=lambda item: (item.file_name, item.number)))
@@ -176,8 +176,8 @@ def answer_question(
             citations=verified,
             message="Локальная модель недоступна. Ниже — проверенные выдержки из поиска.",
         )
-    # A model cannot introduce alternative wording, a different object, or an
-    # invented source. Only an exact, pre-verified quote can reach the client.
+    # Модель не может заменить цитату своим текстом, другим объектом или источником.
+    # Клиент получает только дословную, заранее проверенную выдержку.
     if evidence not in verified:
         return Answer("no_answer", message=NO_ANSWER, answer=NO_ANSWER)
     assert evidence is not None

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 348" width="1200" height="348" role="img" aria-labelledby="title description">
   <title id="title">Local AI Workspace</title>
-  <desc id="description">Topographic contour lines surround two survey markers. The highlighted point links a quote to section four of the Southern site record.</desc>
+  <desc id="description">На топографической схеме отмечены два объекта. Выделенная точка указывает на цитату из раздела 4 документа об объекте «Южный».</desc>
   <defs>
     <linearGradient id="ocean"><stop stop-color="#081827"/><stop offset="1" stop-color="#103f46"/></linearGradient>
     <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".55" stop-color="white" stop-opacity=".08"/><stop offset=".78" stop-color="white"/></linearGradient>
@@ -41,9 +41,9 @@
       <path d="M0 10 20 0 40 10 20 20Z" fill="#77ebd2" fill-opacity=".25"/>
       <path d="m0 18 20 10 20-10M0 26l20 10 20-10"/>
     </g>
-    <text x="121" y="81" font-size="17" font-weight="bold" letter-spacing="3.6" fill="#77ebd2">DOCUMENT INTELLIGENCE</text>
+    <text x="121" y="81" font-size="17" font-weight="bold" letter-spacing="3.6" fill="#77ebd2">ПОИСК ПО ДОКУМЕНТАМ</text>
     <text x="58" y="172" font-size="68" font-weight="bold" letter-spacing="-2.6" fill="#f3f9ff">Local AI Workspace</text>
-    <text x="62" y="220" font-size="26" fill="#c1d6e5">Answers you can trace to the original text.</text>
+    <text x="62" y="220" font-size="26" fill="#c1d6e5">Ответы, которые можно сверить с источником.</text>
     <path d="M63 280h32" stroke="#ffba76" stroke-width="3"/>
     <text x="111" y="286" font-family="monospace" font-size="17" letter-spacing="1.5" fill="#a5c2d4">PYTHON 3.13   /   FASTAPI   /   OPENSPEC</text>
     <path d="m788 255 96-121 138-38" stroke="#d6f1ed" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
@@ -52,7 +52,7 @@
     <circle cx="1022" cy="96" r="11" fill="#ffba76" stroke="#112433" stroke-width="4"/>
     <path d="M1022 108v65" stroke="#ffba76" stroke-width="2"/>
     <rect x="878" y="173" width="270" height="96" rx="12" fill="#0b1c2b" stroke="#739997"/>
-    <text x="902" y="207" font-size="15" font-weight="bold" letter-spacing="2.2" fill="#ffba76">SOURCE  /  04</text>
+    <text x="902" y="207" font-size="15" font-weight="bold" letter-spacing="2.2" fill="#ffba76">РАЗДЕЛ  /  04</text>
     <text x="902" y="245" font-size="26" font-weight="bold" fill="#f3f9ff">Южный.txt</text>
     <path d="M1092 221h30m-30 9h30m-30 9h19" stroke="#77ebd2" stroke-width="3" stroke-linecap="round"/>
   </g>

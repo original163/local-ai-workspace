@@ -71,7 +71,7 @@ def test_blank_is_422(client):
 
 def test_retrieval_error_is_503():
     def failed():
-        raise OSError("no archive")
+        raise OSError("архив недоступен")
 
     response = TestClient(create_app(failed)).post("/ask", json={"question": "Кто?"})
     assert response.status_code == 503
