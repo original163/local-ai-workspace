@@ -68,3 +68,5 @@ curl -sS http://127.0.0.1:8000/ask \
 3. Перезапустите API.
 
 [Контракт API](docs/answer-api.md) · [Сценарии OpenSpec](openspec/changes/add-document-search/specs/document-search/spec.md) · [Проектные решения](openspec/changes/add-document-search/design.md)
+
+![Топографическая схема учебного объекта «Южный» со ссылкой на раздел 4](docs/assets/cover.svg)

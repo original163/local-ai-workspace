@@ -1,4 +1,4 @@
-"""Compare both retrieval methods on the five geodesy questions."""
+"""Сравнение двух способов поиска на пяти вопросах по геодезии."""
 
 import re
 from functools import partial

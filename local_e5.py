@@ -1,4 +1,4 @@
-"""Offline inference for intfloat/multilingual-e5-small."""
+"""Локальный запуск модели intfloat/multilingual-e5-small."""
 
 from pathlib import Path
 
@@ -32,6 +32,6 @@ class LocalE5:
             field.name: np.array([fields[field.name]], dtype=np.int64)
             for field in self.session.get_inputs()
         }
-        # Encode one unpadded sequence. cosine_similarity normalizes the vectors.
+        # Кодируем одну последовательность без дополнения. Векторы нормализует cosine_similarity.
         hidden = self.session.run(["last_hidden_state"], inputs)[0]
         return hidden[0].mean(axis=0).tolist()

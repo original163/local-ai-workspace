@@ -9,7 +9,7 @@ FRAGMENTS = load_geodesy_documents()
 
 
 def sources(_question):
-    # Simulate retrieval that ranks the wrong deadline first.
+    # Моделируем выдачу, в которой на первом месте срок другого объекта.
     return [FRAGMENTS[i] for i in (7, 1, 6)]
 
 
@@ -112,7 +112,7 @@ def test_model_failure_returns_excerpts():
 
 def test_search_failure_is_not_no_answer():
     def failed(_):
-        raise OSError("read failure")
+        raise OSError("сбой чтения")
 
     with pytest.raises(SearchFailed):
         answer_question("Кто работал на Лесном?", failed)

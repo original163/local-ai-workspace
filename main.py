@@ -42,14 +42,17 @@ def build_answerer() -> Callable[[str], Answer]:
 def create_app(
     build: Callable[[], Callable[[str], Answer]] = build_answerer,
 ) -> FastAPI:
-    app = FastAPI(title="Local AI Workspace")
+    app = FastAPI(
+        title="Local AI Workspace",
+        description="Локальный поиск по учебному архиву с проверяемыми цитатами.",
+    )
     get_answerer = lru_cache(maxsize=1)(build)
 
-    @app.get("/health")
+    @app.get("/health", summary="Проверка доступности API")
     def health() -> dict[str, str]:
         return {"status": "ok"}
 
-    @app.post("/ask", response_model=Answer)
+    @app.post("/ask", response_model=Answer, summary="Вопрос по учебному архиву")
     def ask(payload: QuestionRequest) -> Answer:
         if not payload.question.strip():
             raise HTTPException(status_code=422, detail="Введите вопрос")
