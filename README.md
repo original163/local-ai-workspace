@@ -6,6 +6,8 @@ A local question-answering API for a small archive of survey records. Every conf
 
 ## 30-second demo
 
+![Two live local API requests: the answer for Южный cites section 4; the answer for Лесной says there is no confirmed deadline.](docs/assets/api-demo.gif)
+
 | Question | API result |
 | --- | --- |
 | Какой плановый срок сдачи топографического плана объекта «Южный»? | `answered`: 25 December 2026 is the **planned** deadline, not proof of delivery. [Южный.txt · §4](examples/geodesy/documents/Южный.txt#L11-L12) |
