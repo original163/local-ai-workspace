@@ -8,6 +8,13 @@ dependencies = [
     "uvicorn",
 ]
 
+[project.optional-dependencies]
+semantic = [
+    "numpy>=2.5.5",
+    "onnxruntime>=1.32.0",
+    "tokenizers>=0.22,<1",
+]
+
 [dependency-groups]
 dev = [
     "httpx2>=2",
