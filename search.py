@@ -2,6 +2,7 @@ import re
 
 from models import Fragment
 
+
 def validate_question(question: str) -> None:
     if not question.strip():
         raise ValueError("Введите вопрос")

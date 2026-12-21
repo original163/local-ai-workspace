@@ -12,4 +12,13 @@ dependencies = [
 dev = [
     "httpx2>=2",
     "pytest",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.17.8",
 ]
+
+[tool.ruff]
+extend-exclude = [".tools"]
+
+[tool.coverage.run]
+source = ["."]
+omit = ["tests/*", ".tools/*", ".venv/*"]
